@@ -1,0 +1,48 @@
+/* Button.module.css */
+
+/* Kontener na przyciski - teraz FLEX */
+.actionsContainer {
+    display: flex; /* Ustawiamy Flexbox */
+    width: 100%; /* Kontener ma zająć całą szerokość */
+    justify-content: space-between; /* Rozłóż elementy równo */
+    gap: 10px; /* Mały odstęp między przyciskami */
+    margin-bottom: 40px;
+    font-family: sans-serif;
+}
+
+/* Styl pojedynczego przycisku */
+.actionBtn {
+    flex: 1; /* TO JEST KLUCZOWE: Każdy przycisk rozciąga się, by wypełnić miejsce */
+    background-color: white;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column; /* Ikona nad tekstem */
+    align-items: center;
+    justify-content: center;
+
+    /* Duży padding, żeby były wysokie ("długie" w pionie) */
+    padding: 40px 10px;
+
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    color: #555;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* Styl ikonki (span) wewnątrz przycisku */
+.actionBtn span {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #c94b98; /* Różowy kolor ikon */
+}
+
+/* Efekt najechania */
+.actionBtn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(201, 75, 152, 0.2);
+    border-color: #f3e5f5;
+    color: #c94b98;
+}

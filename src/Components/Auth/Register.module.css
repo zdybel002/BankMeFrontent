@@ -1,0 +1,97 @@
+/* Login.module.css */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    margin: 50px auto;
+    padding: 20px;
+    gap: 10px;
+    font-family: sans-serif;
+    /* Opcjonalne ramki dla lepszego wyglądu, można usunąć */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.error {
+    color: #d32f2f;
+    background-color: #ffebee;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+    margin: 0;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input {
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+.input:focus {
+    border-color: #007bff;
+}
+
+.button {
+    padding: 10px;
+    font-size: 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+.button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background-color: #ccc;
+}
+
+/* Styl dla dolnego przycisku nawigacji (ten "Masz już konto?") */
+.navButton {
+    margin-top: 10px;
+    background: none;
+    border: none;
+    color: blue; /* lub #007bff */
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.navButton:hover {
+    color: #0056b3;
+}
+
+/* Te klasy przydadzą się w Login.js, jeśli używasz tam Link */
+.footer {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.link {
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+}

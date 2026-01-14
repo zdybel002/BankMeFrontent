@@ -1,0 +1,55 @@
+.sidebar {
+    width: 250px;
+    height: 70vh;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 0;
+    font-family: sans-serif;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Styl linku (menu-item) */
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 30px;
+    cursor: pointer;
+    color: #888;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none; /* Usuwa podkreślenie linku */
+}
+
+.menu-item:hover {
+    color: #c94b98;
+    background-color: rgba(201, 75, 152, 0.05);
+}
+
+/* Klasa .active jest dodawana AUTOMATYCZNIE przez NavLink */
+.menu-item.active {
+    background: linear-gradient(90deg, #c94b98 0%, #8b46ac 100%);
+    color: white;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(139, 70, 172, 0.3);
+}
+
+.label {
+    font-size: 1rem;
+}
+
+.bottom-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+/* Opcjonalny styl dla Logout */
+.logout:hover {
+    color: #d93025;
+    background-color: rgba(217, 48, 37, 0.05);
+}

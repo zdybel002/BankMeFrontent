@@ -1,0 +1,5 @@
+.center {
+    display: flex; /* Układa elementy w rzędzie (poziomo) */
+    min-height: calc(100vh - 80px); /* Wysokość ekranu minus wysokość headera */
+    background-color: #f4f6f8; /* Opcjonalne tło dla całej sekcji */
+}

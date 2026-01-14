@@ -1,0 +1,120 @@
+/* --- GŁÓWNY UKŁAD --- */
+.container {
+    max-width: 100%;
+    font-family: sans-serif;
+    color: #444;
+}
+
+/* --- KARTA (BALANCE) --- */
+.cardsContainer {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: white;
+    width: 100%;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(139, 70, 172, 0.08); /* Fioletowy cień */
+    border: 1px solid #f0f0f0;
+}
+
+.cardTitle {
+    font-size: 14px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.balanceAmount {
+    font-size: 48px;
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+/* Pasek postępu */
+.progressBar {
+    height: 8px;
+    background-color: #f3e5f5;
+    border-radius: 4px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    width: 70%;
+    background: linear-gradient(90deg, #c94b98 0%, #8b46ac 100%);
+    border-radius: 4px;
+}
+
+/* --- SEKcja IBAN --- */
+.ibanSection {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ibanRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fafafa;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+}
+
+.iban {
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: #555;
+    letter-spacing: 1px;
+}
+
+.copyBtn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #8b46ac;
+    transition: transform 0.2s;
+}
+
+.copyBtn:hover {
+    transform: scale(1.1);
+}
+
+/* --- INNE (Separator, Logout) --- */
+.separator {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 30px 0;
+}
+
+.logoutBtn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: #fff;
+    color: #d32f2f;
+    border: 1px solid #ffdadd;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.logoutBtn:hover {
+    background-color: #fff0f1;
+}
