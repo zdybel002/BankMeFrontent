@@ -1,0 +1,61 @@
+.center {
+    display: flex; /* Układa elementy w rzędzie (poziomo) */
+    min-height: calc(100vh - 80px); /* Wysokość ekranu minus wysokość headera */
+    background-color: #f4f6f8; /* Opcjonalne tło dla całej sekcji */
+}
+
+.innerCenter {
+    flex: 1; /* KLUCZOWE: Zajmuje całą wolną przestrzeń obok Sidebaru */
+    display: flex; /* Opcjonalne: jeśli chcesz układać Buttons i Dashboard w pionie */
+    flex-direction: column; /* Układa Buttons nad Dashboardem */
+    padding: 30px; /* Odstęp wewnętrzny, żeby treść nie dotykała krawędzi */
+    width: 100%; /* Dla pewności */
+    overflow-y: auto; /* Jeśli treść jest długa, pozwoli na przewijanie */
+    background-color: #ffffff;
+    margin: 30px;
+    border-radius: 20px;
+}
+/* Główny kontener layoutu (poniżej Headera) */
+.center {
+    display: flex;
+    width: 100%;
+    /* Zakładamy, że header ma ok. 80px, reszta to tło */
+    min-height: calc(100vh - 80px);
+    background-color: #f0f2f5; /* Jasne tło z Twojego screena */
+    font-family: "Roboto", "Inter", sans-serif; /* Przykładowy font */
+}
+
+/* Jeśli Sidebar nie ma własnych stylów pozycjonowania, 
+   możesz dodać wrapper, ale zazwyczaj Sidebar ma stałą szerokość. 
+   Tutaj zakładamy, że Sidebar jest komponentem, który "siedzi" w flexie */
+
+/* Styl dla kontenera formularza (PaymentForm), 
+   aby wyglądał jak ta sekcja "Balance" ze zdjęcia */
+.formContainer {
+    flex: 1; /* Zajmuje resztę dostępnego miejsca obok Sidebara */
+    padding: 40px; /* Odstęp od krawędzi i sidebara */
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Odstępy między elementami formularza */
+}
+
+/* Opcjonalnie: Klasa "karty" - możesz ją użyć WEWNĄTRZ PaymentForm,
+   aby uzyskać ten biały wygląd z zaokrąglonymi rogami */
+.card {
+    background-color: #ffffff;
+    border-radius: 20px; /* Mocne zaokrąglenie jak na screenie */
+    padding: 30px;
+    margin: 30px;
+    margin-bottom: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); /* Bardzo delikatny cień */
+    width: 100%; /* Żeby formularz nie był za szeroki na dużych ekranach */
+}
+
+.title {
+    color: #a0a4a8; /* Szary kolor etykiet (np. "BALANCE") */
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}

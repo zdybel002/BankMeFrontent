@@ -1,114 +1,150 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-// Pamiętaj o poprawnym imporcie nowego hooka
-import useMakeDeposit from ".././../Services/TransactionsFetch/useMakeDeposit";
+import { useUser } from "../../Context/UserContext";
+// ZMIANA 1: Import nowego hooka (zakładam ścieżkę, dostosuj jeśli plik leży gdzie indziej)
+import useMakeDeposit from "../../Services/TransactionsFetch/useMakeDeposit";
+
+import styles from "./PaymentForm.module.css";
 
 const DepositForm = () => {
+    const { userData, isLoading: isUserLoading, error: userError } = useUser();
     const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({
-        bill_iban: "", // Pozostawiamy nazwę klucza zgodną z API
-        amount: "",
-    });
+    // ZMIANA: Użycie hooka useMakeDeposit
+    const {
+        executeDeposit,
+        isLoading: isDepositLoading,
+        error: depositError,
+    } = useMakeDeposit();
 
-    // Używamy hooka do depozytu
-    const { executeDeposit, isLoading, error, depositResult } =
-        useMakeDeposit();
+    // Zmieniono nazwę z sourceBillId na selectedBillId (bo to konto docelowe wpłaty)
+    const [selectedBillId, setSelectedBillId] = useState("");
+    const [amount, setAmount] = useState("");
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
+    // --- Ustawienie domyślnego rachunku ---
+    useEffect(() => {
+        if (userData && userData.bills && userData.bills.length > 0) {
+            const defaultBill = userData.bills.find((bill) => bill.isDefault);
+            if (defaultBill) {
+                setSelectedBillId(defaultBill.billId);
+            } else {
+                setSelectedBillId(userData.bills[0].billId);
+            }
+        }
+    }, [userData]);
 
-        setFormData((prev) => ({
-            ...prev,
-            [name]: name === "amount" ? Number(value) : value,
-        }));
-    };
+    if (isUserLoading) return <div>Ładowanie danych użytkownika...</div>;
+    if (userError) return <div>Wystąpił błąd użytkownika: {userError}</div>;
+    if (!userData || !userData.bills)
+        return <div>Brak dostępnych rachunków.</div>;
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    const bills = userData.bills;
+    const selectedBill = bills.find(
+        (b) => b.billId.toString() === selectedBillId.toString()
+    );
 
-        // Walidacja
-        if (!formData.bill_iban || !formData.amount || formData.amount <= 0) {
-            alert("Proszę podać poprawny numer konta i kwotę większą niż 0.");
+    // Walidacja kwoty (Usunięto sprawdzanie salda, bo to wpłata)
+    const isAmountValid = amount && parseFloat(amount) > 0 && selectedBill;
+
+    // --- OBSŁUGA WYSYŁKI ---
+    const handleSubmit = async () => {
+        if (!selectedBillId || !amount) return;
+
+        const targetBill = bills.find(
+            (b) => b.billId.toString() === selectedBillId.toString()
+        );
+
+        if (!targetBill) {
+            alert("Błąd: Nie znaleziono rachunku docelowego.");
             return;
         }
 
-        // Budowanie obiektu zgodnie z wymaganiami backendu:
-        // { "bill_iban": "...", "amount": 200 }
+        // Payload: Konto na które wpłacamy i kwota
         const depositData = {
-            bill_iban: formData.bill_iban,
-            amount: Number(formData.amount),
+            bill_iban: targetBill.iban,
+            amount: parseFloat(amount),
         };
 
-        console.log(
-            "Wysyłane dane (depozyt):",
-            JSON.stringify(depositData, null, 2)
-        );
+        // ZMIANA: Wywołanie funkcji executeDeposit
+        const result = await executeDeposit(depositData);
 
-        const success = await executeDeposit(depositData);
-
-        if (success) {
-            alert("Konto zostało zasilone!");
-            setFormData({ bill_iban: "", amount: "" });
-            // Tutaj możesz przekierować np. do dashboardu lub historii
+        if (result) {
+            alert(
+                `SUKCES!\n\nWpłata wykonana pomyślnie.\nWpłacono: ${amount} ${targetBill.currency}\nNa konto: ${targetBill.iban}`
+            );
             navigate("/");
+        } else {
+            // Error jest obsłużony w hooku i wyświetlony w UI, ale alert dodatkowo informuje
+            alert(
+                "BŁĄD!\n\nNie udało się wykonać wpłaty. Sprawdź komunikat błędu."
+            );
         }
     };
 
     return (
-        <div>
-            <h2>Zasilenie Konta (Depozyt)</h2>
-            <form onSubmit={handleSubmit}>
-                <div>
-                    {/* Zmieniłem etykietę, żeby było jasne, że to konto DO ZASILENIA */}
-                    <label htmlFor="deposit_account">
-                        Numer konta do zasilenia:
-                    </label>
-                    <input
-                        type="text"
-                        id="deposit_account"
-                        name="bill_iban" // Name musi zostać bill_iban, by pasowało do state
-                        value={formData.bill_iban}
-                        onChange={handleChange}
-                        required
-                        disabled={isLoading}
-                        placeholder="np. PL12349010140000071219812874"
-                    />
-                </div>
-                <div>
-                    <label htmlFor="amount">Kwota wpłaty (PLN):</label>
-                    <input
-                        type="number"
-                        id="amount"
-                        name="amount"
-                        value={formData.amount}
-                        onChange={handleChange}
-                        required
-                        min="0.01"
-                        step="0.01"
-                        disabled={isLoading}
-                    />
-                </div>
-                <button type="submit" disabled={isLoading}>
-                    {isLoading ? "Przetwarzanie..." : "Wpłać środki"}
-                </button>
-            </form>
+        <div className={styles.container}>
+            <h3>Wpłać Środki</h3>
 
-            {/* Sekcja statusu operacji */}
-            {isLoading && <p>Trwa realizacja wpłaty...</p>}
-
-            {error && (
-                <div style={{ color: "red" }}>
-                    <strong>Błąd wpłaty:</strong> {error}
-                </div>
+            {/* Wyświetlanie błędu z hooka depozytu */}
+            {depositError && (
+                <div className={styles.errorBox}>Błąd: {depositError}</div>
             )}
 
-            {depositResult && (
-                <div style={{ color: "green", marginTop: "10px" }}>
-                    <strong>Sukces!</strong> Środki zostały dodane do konta.
-                    <pre>{JSON.stringify(depositResult, null, 2)}</pre>
-                </div>
-            )}
+            {/* SEKCJA: WYBÓR KONTA (Docelowego) */}
+            <div className={styles.section}>
+                <label htmlFor="target-bill" className={styles.label}>
+                    Wybierz rachunek docelowy:
+                </label>
+                <select
+                    id="target-bill"
+                    value={selectedBillId}
+                    onChange={(e) => setSelectedBillId(e.target.value)}
+                    className={styles.select}
+                    disabled={isDepositLoading}
+                >
+                    {bills.map((bill) => (
+                        <option key={bill.billId} value={bill.billId}>
+                            {bill.currency} - {bill.amount.toFixed(2)} (...
+                            {bill.iban.slice(-4)})
+                        </option>
+                    ))}
+                </select>
+                <small className={styles.details}>
+                    Obecne saldo:{" "}
+                    {selectedBill
+                        ? `${selectedBill.amount.toFixed(2)} ${
+                              selectedBill.currency
+                          }`
+                        : "0.00"}
+                    <br />
+                    IBAN: {selectedBill?.iban}
+                </small>
+            </div>
+
+            {/* SEKCJA: KWOTA */}
+            <div className={styles.section}>
+                <label htmlFor="amount" className={styles.label}>
+                    Kwota wpłaty:
+                </label>
+                <input
+                    id="amount"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    className={styles.input}
+                    disabled={isDepositLoading}
+                />
+            </div>
+
+            <button
+                disabled={!selectedBillId || !isAmountValid || isDepositLoading}
+                className={styles.button}
+                onClick={handleSubmit}
+            >
+                {isDepositLoading ? "Przetwarzanie..." : "Zatwierdź wpłatę"}
+            </button>
         </div>
     );
 };

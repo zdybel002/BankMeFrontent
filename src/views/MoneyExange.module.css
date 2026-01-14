@@ -1,0 +1,27 @@
+.center {
+    display: flex; /* Układa elementy w rzędzie (poziomo) */
+    background-color: #f4f6f8; /* Opcjonalne tło dla całej sekcji */
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 20px; /* Mocne zaokrąglenie jak na screenie */
+    padding: 30px;
+    margin: 30px;
+    margin-bottom: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); /* Bardzo delikatny cień */
+    width: 100%; /* Żeby formularz nie był za szeroki na dużych ekranach */
+}
+
+/* Kontener na Buttons i Dashboard (prawa strona) */
+.innerCenter {
+    flex: 1; /* KLUCZOWE: Zajmuje całą wolną przestrzeń obok Sidebaru */
+    display: flex; /* Opcjonalne: jeśli chcesz układać Buttons i Dashboard w pionie */
+    flex-direction: column; /* Układa Buttons nad Dashboardem */
+    padding: 30px; /* Odstęp wewnętrzny, żeby treść nie dotykała krawędzi */
+    width: 100%; /* Dla pewności */
+    overflow-y: auto; /* Jeśli treść jest długa, pozwoli na przewijanie */
+    background-color: #ffffff;
+    border-radius: 20px; /* Mocne zaokrąglenie jak na screenie */
+    margin: 30px;
+}

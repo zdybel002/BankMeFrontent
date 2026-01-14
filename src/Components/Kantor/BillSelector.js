@@ -110,11 +110,7 @@ const BillSelector = () => {
 
     return (
         <div className={styles.container}>
-            <h3>Wymiana walut / Przelew</h3>
-            <p>
-                Właściciel: <strong>{userData.name}</strong>
-            </p>
-
+            <h3>Wymiana walut</h3>
             {/* SEKCJA 1: ŹRÓDŁO */}
             <div className={styles.section}>
                 <label htmlFor="source-bill" className={styles.label}>

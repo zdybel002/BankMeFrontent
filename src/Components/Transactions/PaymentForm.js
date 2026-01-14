@@ -1,108 +1,159 @@
-// PaymentForm.js
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useUser } from "../../Context/UserContext";
+// ZMIANA 1: Import nowego hooka (zakładam ścieżkę, dostosuj jeśli plik leży gdzie indziej)
 import useMakePayment from "../../Services/TransactionsFetch/fetchMakePayment";
 
-const PaymentForm = () => {
+import styles from "./PaymentForm.module.css";
+
+const TransferForm = () => {
+    const { userData, isLoading: isUserLoading, error: userError } = useUser();
     const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({
-        bill_iban: "",
-        amount: "",
-    });
+    const {
+        executePayment,
+        isLoading: isPaymentLoading,
+        error: paymentError,
+    } = useMakePayment();
 
-    const { executePayment, isLoading, error, paymentResult } =
-        useMakePayment();
+    const [sourceBillId, setSourceBillId] = useState("");
+    // USUNIĘTO: const [targetIban, setTargetIban] = useState("");
+    const [amount, setAmount] = useState("");
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
+    // --- Ustawienie domyślnego rachunku źródłowego ---
+    useEffect(() => {
+        if (userData && userData.bills && userData.bills.length > 0) {
+            const defaultBill = userData.bills.find((bill) => bill.isDefault);
+            if (defaultBill) {
+                setSourceBillId(defaultBill.billId);
+            } else {
+                setSourceBillId(userData.bills[0].billId);
+            }
+        }
+    }, [userData]);
 
-        setFormData((prev) => ({
-            ...prev,
-            // POPRAWKA 1: Konwertujemy na liczbę TYLKO "amount".
-            // "bill_iban" musi pozostać stringiem (tekstem).
-            [name]: name === "amount" ? Number(value) : value,
-        }));
-    };
+    if (isUserLoading) return <div>Ładowanie danych użytkownika...</div>;
+    if (userError) return <div>Wystąpił błąd użytkownika: {userError}</div>;
+    if (!userData || !userData.bills)
+        return <div>Brak dostępnych rachunków.</div>;
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    const bills = userData.bills;
+    const sourceBill = bills.find(
+        (b) => b.billId.toString() === sourceBillId.toString()
+    );
 
-        // Walidacja
-        if (!formData.bill_iban || !formData.amount || formData.amount <= 0) {
-            alert("Proszę podać poprawny ID konta i kwotę większą niż 0.");
+    // Walidacja kwoty
+    const isAmountValid =
+        amount &&
+        parseFloat(amount) > 0 &&
+        sourceBill &&
+        parseFloat(amount) <= sourceBill.amount;
+
+    // --- OBSŁUGA WYSYŁKI ---
+    const handleSubmit = async () => {
+        // USUNIĘTO sprawdzanie targetIban
+        if (!sourceBillId || !amount) return;
+
+        const srcBill = bills.find(
+            (b) => b.billId.toString() === sourceBillId.toString()
+        );
+
+        if (!srcBill) {
+            alert("Błąd: Nie znaleziono rachunku źródłowego.");
             return;
         }
 
-        // POPRAWKA 2: Budowanie obiektu do wysłania
+        // Payload: Tylko konto źródłowe i kwota
         const paymentData = {
-            bill_iban: formData.bill_iban, // Wysyłamy jako String ("PL...")
-            amount: Number(formData.amount), // Wysyłamy jako Number (200)
+            bill_iban: srcBill.iban,
+            amount: parseFloat(amount),
         };
 
-        // Debugowanie - zobacz w konsoli co dokładnie jest wysyłane
-        console.log(
-            "Wysyłane dane (payload):",
-            JSON.stringify(paymentData, null, 2)
-        );
+        const result = await executePayment(paymentData);
 
-        const success = await executePayment(paymentData);
-
-        if (success) {
-            setFormData({ bill_iban: "", amount: "" });
+        if (result) {
+            alert(
+                `SUKCES!\n\nPłatność wykonana.\nWysłano: ${amount} ${srcBill.currency}\nZ konta: ${srcBill.iban}`
+            );
             navigate("/");
+        } else {
+            alert("BŁĄD!\n\nNie udało się wykonać płatności. Sprawdź konsolę.");
         }
     };
 
     return (
-        <div>
-            <h2>Formularz Płatności</h2>
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label htmlFor="account_id">ID Konta Docelowego:</label>
-                    <input
-                        type="text"
-                        id="account_id"
-                        name="bill_iban" // Upewnij się, że name to bill_iban (zgodnie ze stanem)
-                        value={formData.bill_iban}
-                        onChange={handleChange}
-                        required
-                        disabled={isLoading}
-                        placeholder="np. PL12349010140000071219812874"
-                    />
-                </div>
-                <div>
-                    <label htmlFor="amount">Kwota (PLN):</label>
-                    <input
-                        type="number"
-                        id="amount"
-                        name="amount"
-                        value={formData.amount}
-                        onChange={handleChange}
-                        required
-                        min="0.01"
-                        step="0.01"
-                        disabled={isLoading}
-                    />
-                </div>
-                <button type="submit" disabled={isLoading}>
-                    {isLoading ? "Wysyłanie..." : "Wykonaj Płatność"}
-                </button>
-            </form>
-
-            {/* Sekcja statusu operacji */}
-            {isLoading && <p>Ładowanie...</p>}
-
-            {error && <div style={{ color: "red" }}>**Błąd:** {error}</div>}
-
-            {paymentResult && (
-                <div>
-                    **Sukces!** Płatność wykonana pomyślnie.
-                    <pre>{JSON.stringify(paymentResult, null, 2)}</pre>
-                </div>
+        <div className={styles.container}>
+            <h3>Wykonaj Płatność</h3>
+            {paymentError && (
+                <div className={styles.errorBox}>Błąd: {paymentError}</div>
             )}
+
+            {/* SEKCJA: Z RACHUNKU (Źródło) */}
+            <div className={styles.section}>
+                <label htmlFor="source-bill" className={styles.label}>
+                    Wybierz rachunek:
+                </label>
+                <select
+                    id="source-bill"
+                    value={sourceBillId}
+                    onChange={(e) => setSourceBillId(e.target.value)}
+                    className={styles.select}
+                    disabled={isPaymentLoading}
+                >
+                    {bills.map((bill) => (
+                        <option key={bill.billId} value={bill.billId}>
+                            {bill.currency} - {bill.amount.toFixed(2)} (...
+                            {bill.iban.slice(-4)})
+                        </option>
+                    ))}
+                </select>
+                <small className={styles.details}>
+                    Dostępne:{" "}
+                    {sourceBill
+                        ? `${sourceBill.amount.toFixed(2)} ${
+                              sourceBill.currency
+                          }`
+                        : "0.00"}
+                    <br />
+                    IBAN: {sourceBill?.iban}
+                </small>
+            </div>
+
+            {/* USUNIĘTO SEKCJĘ ODBIORCY */}
+
+            {/* SEKCJA: KWOTA */}
+            <div className={styles.section}>
+                <label htmlFor="amount" className={styles.label}>
+                    Kwota płatności:
+                </label>
+                <input
+                    id="amount"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    className={styles.input}
+                    disabled={isPaymentLoading}
+                />
+                {amount &&
+                    sourceBill &&
+                    parseFloat(amount) > sourceBill.amount && (
+                        <span className={styles.error}>
+                            Brak wystarczających środków.
+                        </span>
+                    )}
+            </div>
+
+            <button
+                disabled={!sourceBillId || !isAmountValid || isPaymentLoading}
+                className={styles.button}
+                onClick={handleSubmit}
+            >
+                {isPaymentLoading ? "Przetwarzanie..." : "Zatwierdź płatność"}
+            </button>
         </div>
     );
 };
 
-export default PaymentForm;
+export default TransferForm;

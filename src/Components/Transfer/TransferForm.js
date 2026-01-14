@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../Context/UserContext";
 import useTransferMoney from "../../Services/TransactionsFetch/useTransferMoney"; // <-- Import nowego hooka
+
 import styles from "./TransferSelector.module.css"; // Zakładam, że style są te same co w kantorze
 
 const TransferForm = () => {
@@ -83,10 +84,6 @@ const TransferForm = () => {
     return (
         <div className={styles.container}>
             <h3>Wykonaj Przelew</h3>
-            <p>
-                Właściciel: <strong>{userData.name}</strong>
-            </p>
-
             {/* SEKCJA 1: Z RACHUNKU (Źródło) */}
             <div className={styles.section}>
                 <label htmlFor="source-bill" className={styles.label}>

@@ -1,11 +1,10 @@
 import React, { useEffect } from "react";
-import Header from "../Header/Header";
-import Dashboard from "../Dashboard/Dashboard";
-import Sidebar from "../sidebar/SideBar";
-import Buttons from "../TransactionsButtons/Buttons";
-import { useUser } from "../../../Context/UserContext";
+import Header from "../../Components/Sleton/Header/Header";
+import Dashboard from "../../Components/Sleton/Dashboard/Dashboard";
+import Sidebar from "../../Components/Sleton/sidebar/SideBar";
+import Buttons from "../../Components/Sleton/TransactionsButtons/Buttons";
+import { useUser } from "../../Context/UserContext";
 import style from "./MainComponent.module.css";
-import BillSelector from "../../Kantor/BillSelector";
 
 const MainComponent = () => {
     // 1. Wyciągamy funkcję odświeżania z kontekstu

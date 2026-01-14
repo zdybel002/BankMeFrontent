@@ -1,0 +1,17 @@
+.center {
+    display: flex; /* Układa elementy w rzędzie (poziomo) */
+    min-height: calc(100vh - 80px); /* Wysokość ekranu minus wysokość headera */
+    background-color: #f4f6f8; /* Opcjonalne tło dla całej sekcji */
+}
+
+.innerCenter {
+    flex: 1; /* KLUCZOWE: Zajmuje całą wolną przestrzeń obok Sidebaru */
+    display: flex; /* Opcjonalne: jeśli chcesz układać Buttons i Dashboard w pionie */
+    flex-direction: column; /* Układa Buttons nad Dashboardem */
+    padding: 30px; /* Odstęp wewnętrzny, żeby treść nie dotykała krawędzi */
+    width: 100%; /* Dla pewności */
+    overflow-y: auto; /* Jeśli treść jest długa, pozwoli na przewijanie */
+    background-color: #ffffff;
+    margin: 30px;
+    border-radius: 20px;
+}

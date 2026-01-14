@@ -1,6 +1,7 @@
 import React from "react";
 // 1. Importujemy nasz hook z kontekstu (uważaj na ścieżkę!)
 import { useUser } from "../../../Context/UserContext";
+import myLogo from "../../../assets/OneBank.png";
 import "./Header.css";
 
 const Header = () => {
@@ -19,7 +20,8 @@ const Header = () => {
         <div className="header">
             {/* --- LEWA STRONA: LOGO --- */}
             <div className="logo-container">
-                <span className="logo-text">bankMe</span>
+                {/* <span className="logo-text">bankMe</span> */}
+                <img src={myLogo} alt="" />
             </div>
 
             {/* --- PRAWA STRONA: PROFIL UŻYTKOWNIKA --- */}

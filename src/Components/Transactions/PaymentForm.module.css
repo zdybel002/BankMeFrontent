@@ -1,0 +1,150 @@
+/* Główny kontener */
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto; /* Wyśrodkowanie jeśli kontener nadrzędny jest szerszy */
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    color: #334155; /* Ciemny szary dla głównego tekstu */
+}
+
+/* Nagłówki i tekst powitalny */
+.container h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b; /* Prawie czarny */
+    margin-bottom: 8px;
+}
+
+.container p {
+    font-size: 14px;
+    color: #64748b; /* Lżejszy szary */
+    margin-bottom: 24px;
+}
+
+.container p strong {
+    color: #a855f7; /* Fioletowy akcent dla imienia użytkownika */
+    font-weight: 600;
+}
+
+/* Sekcje formularza (odstępy między grupami inputów) */
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+/* Etykiety nad inputami */
+.label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 2px;
+}
+
+/* Stylizacja Inputów i Selectów */
+/* Stylizacja Inputów i Selectów */
+.input,
+.select {
+    /* TO JEST KLUCZOWE: */
+    box-sizing: border-box;
+
+    width: 100%;
+    display: block; /* Upewnia się, że element zachowuje się jak blok */
+    margin: 0; /* Usuwa domyślne marginesy przeglądarki */
+
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+    font-family: inherit; /* Żeby czcionka była taka sama w obu */
+    font-size: 16px;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    appearance: none;
+}
+
+/* Efekt po kliknięciu (Focus) */
+.input:focus,
+.select:focus {
+    background-color: #ffffff;
+    border-color: #a855f7; /* Główny fiolet OneBank */
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.1); /* Delikatna poświata */
+}
+
+/* Dodanie strzałki do selecta (bo appearance: none ją usuwa) */
+.select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 14px center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 40px; /* Miejsce na strzałkę */
+    cursor: pointer;
+}
+
+/* Mały tekst ze szczegółami pod selectem (IBAN, saldo) */
+.details {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin-top: 4px;
+    padding-left: 4px;
+}
+
+/* Główny przycisk akcji */
+.button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    /* Gradient OneBank */
+    background: linear-gradient(135deg, #a855f7 0%, #d946ef 100%);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(168, 85, 247, 0.3);
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 12px -1px rgba(168, 85, 247, 0.4);
+}
+
+.button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* Stan zablokowany przycisku (np. brak środków, ładowanie) */
+.button:disabled {
+    background: #cbd5e1; /* Szary */
+    color: #f1f5f9;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Komunikaty błędów */
+.errorBox {
+    background-color: #fef2f2;
+    border: 1px solid #fee2e2;
+    color: #ef4444;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Mały błąd pod konkretnym polem */
+.error {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #e11d48;
+    font-weight: 500;
+}
