@@ -75,3 +75,15 @@
     color: #666;
     font-weight: 500;
 }
+
+.accountIcon {
+    width: 40px;
+    height: 40px;
+    background-color: #e0f2f1; /* Jasny turkus tło */
+    color: #1a4d45;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}

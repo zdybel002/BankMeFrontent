@@ -21,28 +21,28 @@ const Sidebar = () => {
                     <span className="label">Kantor</span>
                 </NavLink>
 
-                <NavLink to="/wallet" className="menu-item">
+                {/* <NavLink to="/wallet" className="menu-item">
                     <span className="label">Wallet</span>
-                </NavLink>
+                </NavLink> */}
 
                 <NavLink to="/transactions" className="menu-item">
                     <span className="label">Transactions</span>
                 </NavLink>
 
-                <NavLink to="/statistics" className="menu-item">
+                {/* <NavLink to="/statistics" className="menu-item">
                     <span className="label">Statistics</span>
-                </NavLink>
+                </NavLink> */}
 
-                <NavLink to="/settings" className="menu-item">
+                {/* <NavLink to="/settings" className="menu-item">
                     <span className="label">Settings</span>
-                </NavLink>
+                </NavLink> */}
             </div>
 
             {/* --- DOLNA SEKCJA --- */}
             <div className="bottom-menu">
-                <NavLink to="/referral" className="menu-item">
+                {/* <NavLink to="/referral" className="menu-item">
                     <span className="label">Referral</span>
-                </NavLink>
+                </NavLink> */}
 
                 {/* Wyloguj wygląda teraz tak samo jak inne elementy menu */}
                 <div className="menu-item logout-item" onClick={handleLogout}>

@@ -5,6 +5,7 @@ import Sidebar from "../../Components/Sleton/sidebar/SideBar";
 import Buttons from "../../Components/Sleton/TransactionsButtons/Buttons";
 import { useUser } from "../../Context/UserContext";
 import style from "./MainComponent.module.css";
+import TransactionHistory from "../../Components/TransactionHistory/TransactionHistory";
 
 const MainComponent = () => {
     // 1. Wyciągamy funkcję odświeżania z kontekstu
@@ -25,6 +26,8 @@ const MainComponent = () => {
                     {/* Jeśli nadal chcesz, aby przyciski mogły wywołać odświeżenie po kliknięciu, przekazujesz prop dalej: */}
                     <Buttons onRefresh={refreshUserData} />
                     <Dashboard />
+
+                    <TransactionHistory></TransactionHistory>
                 </div>
             </div>
         </>

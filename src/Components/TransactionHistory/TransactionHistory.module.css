@@ -1,0 +1,128 @@
+/* Główna karta */
+.container {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    padding: 24px;
+    width: 100%; /* Węższa karta, bo to lista */
+    margin: 0 auto; /* Wyśrodkowanie */
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    color: #334155;
+    box-sizing: border-box;
+}
+
+/* Tytuł */
+.title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 24px;
+    margin-top: 0;
+}
+
+/* Lista transakcji */
+.list {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Pojedynczy element listy (wiersz) */
+.item {
+    display: flex;
+    justify-content: space-between; /* Opis po lewej, kwota po prawej */
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #f1f5f9; /* Linia oddzielająca */
+    transition: background-color 0.2s;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+/* Lewa strona (Opis + Data) */
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.description {
+    font-size: 15px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.date {
+    font-size: 12px;
+    color: #94a3b8; /* Szary, dyskretny kolor daty */
+}
+
+/* Prawa strona (Kwota) */
+.amount {
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap; /* Żeby kwota się nie łamała */
+}
+
+/* Kolory kwot */
+.amountPositive {
+    color: #16a34a; /* Zielony */
+}
+
+.amountNegative {
+    color: #ef4444; /* Czerwony */
+}
+
+/* Paginacja (na dole) */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.pageInfo {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.pageButton {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background-color: #fff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pageButton:hover:not(:disabled) {
+    border-color: #a855f7;
+    color: #a855f7;
+    background-color: #faf5ff;
+}
+
+.pageButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f1f5f9;
+}
+
+/* Statusy */
+.loading,
+.error,
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.error {
+    color: #ef4444;
+}

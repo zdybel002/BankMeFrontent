@@ -13,6 +13,7 @@ import PaymentView from "../views/ViesButtons/PaymentView";
 import MainComponent from "../views/MainComponent/MainComponent";
 import MoneyExange from "../views/MoneyExange";
 import TransferView from "../views/ViesButtons/TransferView";
+import TransactionHistoryView from "../views/TransactionHistory/TransactionHistoryView.js";
 
 const ProtectedRoute = ({ children }) => {
     const userId = localStorage.getItem("userId");
@@ -47,6 +48,14 @@ const RootRouter = () => {
                     element={
                         <ProtectedRoute>
                             <Dashboard />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="transactions"
+                    element={
+                        <ProtectedRoute>
+                            <TransactionHistoryView />
                         </ProtectedRoute>
                     }
                 />

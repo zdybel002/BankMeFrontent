@@ -32,6 +32,7 @@ const Header = () => {
                     alt="User Avatar"
                     className="user-avatar"
                 /> */}
+                <div className="accountIcon"></div>
 
                 {/* 4. Tutaj wstawiamy zmienną zamiast tekstu "Kurt Gavin Lopez" */}
                 <span className="user-name">{displayName}</span>

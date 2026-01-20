@@ -1,120 +1,207 @@
-/* --- GŁÓWNY UKŁAD --- */
 .container {
-    max-width: 100%;
-    font-family: sans-serif;
-    color: #444;
-}
-
-/* --- KARTA (BALANCE) --- */
-.cardsContainer {
-    display: flex;
-    justify-content: center;
+    font-family: "Arial", sans-serif; /* Lub inna czcionka z projektu */
+    background-color: #f4f6f8; /* Jasne tło strony */
     margin-bottom: 30px;
 }
 
+.cardsWrapper {
+    display: flex;
+}
+
 .card {
-    background-color: white;
-    width: 100%;
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: 0 10px 30px rgba(139, 70, 172, 0.08); /* Fioletowy cień */
-    border: 1px solid #f0f0f0;
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    flex: 1; /* Obie karty zajmują równą przestrzeń */
+    width: 50%; /* Minimalna szerokość karty */
+    display: flex;
+    flex-direction: column;
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
 }
 
 .cardTitle {
-    font-size: 14px;
-    color: #888;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 600;
-    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
 }
 
+/* --- Sekcja Balance (Lewa) --- */
 .balanceAmount {
-    font-size: 48px;
+    font-size: 2.5rem;
     font-weight: 800;
-    color: #2c3e50;
-    margin-bottom: 5px;
+    margin-bottom: 15px;
+    color: #1a1a1a;
 }
 
-/* Pasek postępu */
 .progressBar {
     height: 8px;
-    background-color: #f3e5f5;
+    background-color: #e0f2f1;
     border-radius: 4px;
-    margin: 25px 0;
+    margin-bottom: 10px;
+    position: relative;
     overflow: hidden;
 }
 
 .progressFill {
+    width: 40%; /* Przykładowa wartość */
     height: 100%;
-    width: 70%;
-    background: linear-gradient(90deg, #c94b98 0%, #8b46ac 100%);
+    background-color: #1a4d45; /* Ciemny turkus ze zdjęcia */
     border-radius: 4px;
 }
 
-/* --- SEKcja IBAN --- */
-.ibanSection {
-    margin-top: 20px;
-    border-top: 1px solid #eee;
-    padding-top: 20px;
+.statusRow {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.statusDot {
+    color: #1a4d45;
+    font-weight: 600;
+}
+
+.ibanSection {
+    margin-top: auto; /* Dopycha do dołu karty */
+}
+
+.ibanLabel {
+    display: block;
+    font-size: 1rem;
+    color: #999;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-transform: uppercase;
 }
 
 .ibanRow {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background-color: #fafafa;
-    padding: 12px 15px;
-    border-radius: 12px;
-    border: 1px solid #eee;
+    gap: 10px;
 }
 
 .iban {
-    font-family: "Courier New", monospace;
-    font-size: 16px;
-    font-weight: 600;
-    color: #555;
+    font-family: monospace;
+    font-size: 1.3rem;
+    color: #333;
     letter-spacing: 1px;
 }
 
 .copyBtn {
-    border: none;
     background: none;
+    border: none;
     cursor: pointer;
-    font-size: 18px;
-    color: #8b46ac;
-    transition: transform 0.2s;
+    font-size: 1.2rem;
+    padding: 5px;
+    transition: transform 0.1s;
 }
 
-.copyBtn:hover {
-    transform: scale(1.1);
+.copyBtn:active {
+    transform: scale(0.9);
 }
 
-/* --- INNE (Separator, Logout) --- */
-.separator {
-    border: 0;
-    border-top: 1px solid #eee;
-    margin: 30px 0;
+/* --- Sekcja Accounts (Prawa) --- */
+.addButton {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    background-color: #f5f5f5;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
 }
 
-.logoutBtn {
-    display: block;
-    width: 100%;
-    padding: 15px;
+.accountsList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.accountRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.accountRow:hover {
+    background-color: #fafafa;
+}
+
+/* Styl dla aktualnie wybranego konta */
+.activeRow .accountName {
+    color: #1a4d45;
+    font-weight: 700;
+}
+
+.accountInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.accountIcon {
+    width: 40px;
+    height: 40px;
+    background-color: #e0f2f1; /* Jasny turkus tło */
+    color: #1a4d45;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.accountNameWrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.accountName {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.accountSubtext {
+    font-size: 0.75rem;
+    color: #999;
+}
+
+.accountAmount {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.viewAll {
     margin-top: 20px;
-    background-color: #fff;
-    color: #d32f2f;
-    border: 1px solid #ffdadd;
-    border-radius: 12px;
-    font-weight: bold;
+    font-size: 0.9rem;
+    color: #888;
     cursor: pointer;
-    transition: background 0.2s;
+    text-align: center; /* lub left zależnie od preferencji */
 }
 
-.logoutBtn:hover {
-    background-color: #fff0f1;
+/* W pliku Dashboard.module.css */
+
+.cardsWrapper {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 20px;
 }
